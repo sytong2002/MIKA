@@ -1,0 +1,4 @@
+TRANG THAI
+- Da chinh source Flutter va them GitHub Actions de ban tu build/quan ly APK.
+- Chua tao APK trong moi truong nay; APK se duoc GitHub Actions tao sau khi ban upload source va chay workflow.
+- Chua kiem thu tren Redmi K30 5G.

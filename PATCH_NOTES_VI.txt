@@ -1,0 +1,18 @@
+MIKA - SOURCE PATCH (GIU NGUYEN GIAO DIEN)
+
+Da chinh:
+1. main.dart: them import GeneralAppStates bi thieu trong ban patch truoc.
+2. main.dart: doc token va isDark an toan khi cai moi (null -> gia tri mac dinh).
+3. main.dart: khoi tao timezone truoc dich vu thong bao.
+4. main.dart: loi khoi tao thong bao/Wakelock khong con chan viec mo app.
+5. main.dart: them man hinh loi neu khoi tao that bai; them ErrorWidget de tranh hien man hinh loi Flutter trong.
+6. main.dart: tranh ep kieu isDark! co the gay loi null.
+7. local_notification.dart: doi init sang Future<void> va await plugin initialize.
+8. splash_screen.dart: chuyen super.initState len dau, kiem tra token hop le, va kiem tra mounted truoc khi dieu huong.
+
+GIOI HAN:
+- Day la source da patch, KHONG phai APK da build.
+- Chua co Flutter/Dart SDK trong moi truong nay nen khong the build va kiem thu APK Release tai day.
+- Chua co logcat tu may bi loi nen chua the khang dinh man hinh trang chi do cac loi tren.
+- API hien tai trong source la https://audiocomms-podcast-api.onrender.com/api/; chua xac minh server.
+- Giu nguyen cac man hinh/chuc nang va package Android com.example.mika.
