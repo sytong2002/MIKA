@@ -27,6 +27,7 @@ jobs:
             else
               src="tmp_unzip"
             fi
+            rm -rf "$src/.github/workflows"
             cp -r "$src"/. .
             rm -rf tmp_unzip "$z"
           done
