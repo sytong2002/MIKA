@@ -1,0 +1,39 @@
+name: Giải nén zip
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '*.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Giải nén
+        run: |
+          shopt -s nullglob
+          for z in *.zip; do
+            echo "Giải nén: $z"
+            rm -rf tmp_unzip
+            unzip -q -o "$z" -d tmp_unzip
+            count=$(ls -A tmp_unzip | wc -l)
+            if [ "$count" -eq 1 ] && [ -d "tmp_unzip/$(ls -A tmp_unzip)" ]; then
+              src="tmp_unzip/$(ls -A tmp_unzip)"
+            else
+              src="tmp_unzip"
+            fi
+            cp -r "$src"/. .
+            rm -rf tmp_unzip "$z"
+          done
+      - name: Commit kết quả
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Giải nén zip [skip ci]" || echo "Không có thay đổi"
+          git push
